@@ -12,7 +12,7 @@ class HangHoa {
     public:
         // Hàm tạo
         HangHoa();
-        HangHoa(string maHH, string tenHH, string nhaSX, int namSX, int soLuong, double giaNhap);
+        HangHoa(string& maHH, string& tenHH, string& nhaSX, int namSX, int soLuong, double giaNhap);
         HangHoa(HangHoa& HangHoaKhac);
         // Hàm hủy
         ~HangHoa();
