@@ -5,8 +5,8 @@
 
 using namespace std;
 
-class ThucPham : public HangHoa {
-    private:
+class ThucPham : virtual public HangHoa {
+    protected:
         string loaiTP;
         int soNgayHan; // Số ngày hết hạn
         float tyLeLN; // tính theo %
