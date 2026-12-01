@@ -2,9 +2,9 @@
 
 //Hàm tạo
 HangNhapKhau::HangNhapKhau() : HangHoa(), nuocXX(""), thueNK(0.0), phiVC(0.0) {}
-HangNhapKhau::HangNhapKhau(string& maHH, string& tenHH, string& nhaSX, int namSX, int soLuong, double giaNhap, string& nuocXX, double thueNK, double phiVC) :
+HangNhapKhau::HangNhapKhau(const string& maHH, const string& tenHH, const string& nhaSX, int namSX, int soLuong, double giaNhap, const string& nuocXX, double thueNK, double phiVC) :
     HangHoa(maHH, tenHH, nhaSX, namSX, soLuong, giaNhap), nuocXX(nuocXX), thueNK(thueNK), phiVC(phiVC) {}
-HangNhapKhau::HangNhapKhau(HangNhapKhau& HangNhapKhauKhac) :
+HangNhapKhau::HangNhapKhau(const HangNhapKhau& HangNhapKhauKhac) :
     HangHoa(HangNhapKhauKhac), nuocXX(HangNhapKhauKhac.nuocXX), thueNK(HangNhapKhauKhac.thueNK), phiVC(HangNhapKhauKhac.phiVC) {}
 //Hàm hủy
 HangNhapKhau::~HangNhapKhau() {}
@@ -27,10 +27,10 @@ void HangNhapKhau::NhapRieng() {
     cin.ignore();
 }
 //Hàm xuất
-void HangNhapKhau::Xuat() {
+void HangNhapKhau::Xuat() const {
     HangHoa::Xuat();
     XuatRieng();
-    cout << "Gia ban: " << GiaBan() << endl;
+    cout << GiaBan() << endl;
 }
 void HangNhapKhau::XuatRieng() const {
     cout << "Nuoc xuat xu: " << nuocXX << endl;

@@ -3,13 +3,13 @@
 //Hàm tạo mặc định
 ThucPhamNhapKhau::ThucPhamNhapKhau() : HangHoa(), ThucPham(), HangNhapKhau() {}
 //Ham tao co tham so
-ThucPhamNhapKhau::ThucPhamNhapKhau(string& maHH, string& tenHH, string& nhaSX, int namSX, int soLuong, double giaNhap,
-    string& loaiTP, int soNgayHan, float tyLeLN, string& nuocXX, double thueNK, double phiVC) :
+ThucPhamNhapKhau::ThucPhamNhapKhau(const string& maHH, const string& tenHH, const string& nhaSX, int namSX, int soLuong, double giaNhap,
+    const string& loaiTP, int soNgayHan, float tyLeLN, const string& nuocXX, double thueNK, double phiVC) :
     HangHoa(maHH, tenHH, nhaSX, namSX, soLuong, giaNhap),
     ThucPham(maHH, tenHH, nhaSX, namSX, soLuong, giaNhap, loaiTP, soNgayHan, tyLeLN),
     HangNhapKhau(maHH, tenHH, nhaSX, namSX, soLuong, giaNhap, nuocXX, thueNK, phiVC) {}
 //Hàm tạo sao chép
-ThucPhamNhapKhau::ThucPhamNhapKhau(ThucPhamNhapKhau& ThucPhamNhapKhauKhac) :
+ThucPhamNhapKhau::ThucPhamNhapKhau(const ThucPhamNhapKhau& ThucPhamNhapKhauKhac) :
     HangHoa(ThucPhamNhapKhauKhac),
     ThucPham(ThucPhamNhapKhauKhac),
     HangNhapKhau(ThucPhamNhapKhauKhac) {}
@@ -31,8 +31,7 @@ void ThucPhamNhapKhau::Nhap() {
     HangNhapKhau::NhapRieng();
 }
 //Hàm xuất
-void ThucPhamNhapKhau::Xuat() {
+void ThucPhamNhapKhau::Xuat() const {
     ThucPham::Xuat();
     HangNhapKhau::XuatRieng();
-    cout << "Gia ban: " << GiaBan() << endl;
 }

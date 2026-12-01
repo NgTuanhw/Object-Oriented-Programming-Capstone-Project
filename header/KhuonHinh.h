@@ -44,12 +44,13 @@ int TimKiemTheoMa(const T* ds, int n, const string& maCanTim) {
 // Hàm đếm hàng hóa không phải của nhà sản xuất đã được nhập từ bàn phím
 template <typename T>
 int DemHangHoaKhongPhaiNSX(const T* ds, int n, const string& nhaSXDuocChon) { // nhaSXDuocChon : Nhà sản xuất được chọn
+    int dem = 0;
     for(int i = 0; i<n; i++) {
-        int dem = 0;
         if(ds[i] != nhaSXDuocChon) {
             ++dem;
         }
     }
+    return dem;
 }
 // Hàm tính chênh lệch giá bán giữa cao nhất và thấp nhất
 template<typename T>
@@ -80,8 +81,8 @@ double TongGia(const T* ds, int n) {
 // Hàm sắp xếp danh sách theo thứ tự giá bán tăng dần, nếu bằng nhau thì so sánh theo tên của hàng hóa
 template<typename T>
 void SapXepTangDan(T* ds, int n) {
-    for(int i = 0, i<n-1; i++) {
-        for(int j = i+1, j<n; j++) {
+    for(int i = 0; i<n-1; i++) {
+        for(int j = i+1; j<n; j++) {
             if(ds[j] < ds[i]) {
                 HoanVi(ds[i],ds[j]);
             }

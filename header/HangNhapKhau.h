@@ -12,8 +12,8 @@ class HangNhapKhau : virtual public HangHoa{
     public:
     // Hàm tạo
     HangNhapKhau();
-    HangNhapKhau(string& maHH, string& tenHH, string& nhaSX, int namSX, int soLuong, double giaNhap, string& nuocXX, double thueNK, double phiVC);
-    HangNhapKhau(HangNhapKhau& HangNhapKhauKhac);
+    HangNhapKhau(const string& maHH, const string& tenHH, const string& nhaSX, int namSX, int soLuong, double giaNhap, const string& nuocXX, double thueNK, double phiVC);
+    HangNhapKhau(const HangNhapKhau& HangNhapKhauKhac);
     // Hàm hủy
     ~HangNhapKhau();
     // Hàm tính giá bán 
@@ -21,6 +21,6 @@ class HangNhapKhau : virtual public HangHoa{
     // Hàm nhập:
     void Nhap();
     // Hàm xuất:
-    void Xuat();
+    void Xuat() const;
     
 };

@@ -8,9 +8,9 @@ class ThucPhamNhapKhau: public ThucPham, public HangNhapKhau{
     public:
         // Hàm tạo
         ThucPhamNhapKhau();
-        ThucPhamNhapKhau(string& maHH, string& tenHH, string& nhaSX, int namSX, int soLuong, double giaNhap, 
-        string& loaiTP, int soNgayHan, float tyLeLN, string& nuocXX, double thueNK, double phiVC);
-        ThucPhamNhapKhau(ThucPhamNhapKhau& ThucPhamNhapKhauKhac);
+        ThucPhamNhapKhau(const string& maHH, const string& tenHH, const string& nhaSX, int namSX, int soLuong, double giaNhap, 
+        const string& loaiTP, int soNgayHan, float tyLeLN, const string& nuocXX, double thueNK, double phiVC);
+        ThucPhamNhapKhau(const ThucPhamNhapKhau& ThucPhamNhapKhauKhac);
         // Hàm hủy
         ~ThucPhamNhapKhau();
         // Hàm tính giá bán
@@ -18,5 +18,5 @@ class ThucPhamNhapKhau: public ThucPham, public HangNhapKhau{
         // Hàm nhập
         void Nhap();
         // Hàm xuất
-        void Xuat();
+        void Xuat() const;
 };
