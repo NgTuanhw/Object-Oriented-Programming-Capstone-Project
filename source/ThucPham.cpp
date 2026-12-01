@@ -2,10 +2,10 @@
 // Hàm tạo
 ThucPham::ThucPham() :
     HangHoa(), loaiTP(""), soNgayHan(0), tyLeLN(0.0) {}
-ThucPham::ThucPham(string& maHH, string& tenHH, string& nhaSX, int namSX, int soLuong, double giaNhap,
-    string& loaiTP, int soNgayHan, float tyLeLN) : 
+ThucPham::ThucPham(const string& maHH, const string& tenHH, const string& nhaSX, int namSX, int soLuong, double giaNhap,
+    const string& loaiTP, int soNgayHan, float tyLeLN) : 
     HangHoa(maHH, tenHH, nhaSX, namSX, soLuong, giaNhap), loaiTP(loaiTP), soNgayHan(soNgayHan), tyLeLN(tyLeLN) {}
-ThucPham::ThucPham(ThucPham& ThucPhamKhac) :
+ThucPham::ThucPham(const ThucPham& ThucPhamKhac) :
     HangHoa(ThucPhamKhac), 
     loaiTP(ThucPhamKhac.loaiTP), soNgayHan(ThucPhamKhac.soNgayHan), tyLeLN(ThucPhamKhac.tyLeLN) {}
 // Hàm hủy
@@ -29,9 +29,10 @@ void ThucPham::Nhap() {
     cin.ignore();
 }
 // Hàm xuất
-void ThucPham::Xuat() {
+void ThucPham::Xuat() const {
     HangHoa::Xuat();
     cout << loaiTP << " | So ngay het han: " << soNgayHan << " | Ty le loi nhuan: " << tyLeLN << endl;
+    cout << "Gia ban: " << GiaBan() << endl;
 }
 // Toán tử:
 bool ThucPham::operator==(const string& maHHCanTim) const {
@@ -41,8 +42,13 @@ bool ThucPham::operator!=(const string& nhaSXCanTim) const {
     return getnhaSX() != nhaSXCanTim;
 } 
 bool ThucPham::operator<(const ThucPham& giaThucPham) const {
-    return GiaBan() < giaThucPham.GiaBan();
+    double giaBan1 = GiaBan();
+    double giaBan2 = giaThucPham.GiaBan();
+    if (giaBan1 != giaBan2) {
+        return giaBan1 < giaBan2;
+    }
+    return gettenHH() < giaThucPham.gettenHH();
 }
-bool ThucPham::operator-(const ThucPham& chenhLechGia) const {
+double ThucPham::operator-(const ThucPham& chenhLechGia) const {
     return GiaBan() - chenhLechGia.GiaBan();
 }

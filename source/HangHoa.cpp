@@ -2,12 +2,12 @@
 // Hàm tạo
 HangHoa::HangHoa() :
     maHH(""), tenHH(""), nhaSX(""), namSX(0), soLuong(0), giaNhap(0.0) {}
-HangHoa::HangHoa(string& maHH, string& tenHH, string& nhaSX,
+HangHoa::HangHoa(const string& maHH, const string& tenHH, const string& nhaSX,
     int namSX, int soLuong, double giaNhap) :
     maHH(maHH), tenHH(tenHH), nhaSX(nhaSX), namSX(namSX), soLuong(soLuong), giaNhap(giaNhap) {}
-HangHoa::HangHoa(HangHoa& HangHoaKhac) :
+HangHoa::HangHoa(const HangHoa& HangHoaKhac) :
     maHH(HangHoaKhac.maHH), tenHH(HangHoaKhac.tenHH), nhaSX(HangHoaKhac.nhaSX), namSX(HangHoaKhac.namSX),
-    soLuong(HangHoaKhac.soLuong), giaNhap(HangHoaKhac.soLuong) {}
+    soLuong(HangHoaKhac.soLuong), giaNhap(HangHoaKhac.giaNhap) {}
 // Hàm hủy
 HangHoa::~HangHoa() {}
 // Hàm nhập
@@ -27,7 +27,7 @@ void HangHoa::Nhap() {
     cin.ignore();
 }
 // Hàm xuất
-void HangHoa::Xuat() {
+void HangHoa::Xuat() const {
     cout << maHH << " | " << tenHH << " | " << nhaSX << endl;
     cout << "Nam san xuat: " << namSX << " | So luong: " << soLuong << endl;
     cout << "Gia nhap: " << giaNhap << endl;

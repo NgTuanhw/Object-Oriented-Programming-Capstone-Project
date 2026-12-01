@@ -12,16 +12,16 @@ class HangHoa {
     public:
         // Hàm tạo
         HangHoa();
-        HangHoa(string& maHH, string& tenHH, string& nhaSX, int namSX, int soLuong, double giaNhap);
-        HangHoa(HangHoa& HangHoaKhac);
+        HangHoa(const string& maHH, const string& tenHH, const string& nhaSX, int namSX, int soLuong, double giaNhap);
+        HangHoa(const HangHoa& HangHoaKhac);
         // Hàm hủy
-        ~HangHoa();
+        virtual ~HangHoa();
         // Hàm thuần ảo tính giá bán
         virtual double GiaBan() const = 0;
         // Hàm nhập:
         virtual void Nhap();
         // Hàm xuất:
-        virtual void Xuat();
+        virtual void Xuat() const;
         // Các hàm lấy giá trị
         string getmaHH() const;
         string gettenHH() const;
@@ -29,4 +29,6 @@ class HangHoa {
         int getnamSX() const;
         int getsoLuong() const;
         double getgiaNhap() const;
+        // Hàm gán toán tử sao chép
+        HangHoa& operator=(const HangHoa&) = default;
 };
