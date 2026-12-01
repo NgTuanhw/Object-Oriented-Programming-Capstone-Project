@@ -1,4 +1,5 @@
 #include "HangNhapKhau.h"
+#include <iomanip>
 
 //Hàm tạo
 HangNhapKhau::HangNhapKhau() : HangHoa(), nuocXX(""), thueNK(0.0), phiVC(0.0) {}
@@ -30,10 +31,10 @@ void HangNhapKhau::NhapRieng() {
 void HangNhapKhau::Xuat() const {
     HangHoa::Xuat();
     XuatRieng();
-    cout << GiaBan() << endl;
+    cout << "Gia ban: " << fixed << setprecision(2) << GiaBan() << " VND" << endl;
 }
 void HangNhapKhau::XuatRieng() const {
     cout << "Nuoc xuat xu: " << nuocXX << endl;
-    cout << "Thue nhap khau: " << thueNK << endl;
-    cout << "Phi van chuyen: " << phiVC << endl;
+    cout << "Thue nhap khau: " << fixed << setprecision(2) << thueNK << "%" << endl;
+    cout << "Phi van chuyen: " << fixed << setprecision(2) << phiVC << " VND" << endl;
 }

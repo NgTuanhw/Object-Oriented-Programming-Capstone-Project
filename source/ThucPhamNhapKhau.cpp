@@ -1,4 +1,5 @@
 #include "ThucPhamNhapKhau.h"
+#include <iomanip>
 
 //Hàm tạo mặc định
 ThucPhamNhapKhau::ThucPhamNhapKhau() : HangHoa(), ThucPham(), HangNhapKhau() {}
@@ -32,6 +33,8 @@ void ThucPhamNhapKhau::Nhap() {
 }
 //Hàm xuất
 void ThucPhamNhapKhau::Xuat() const {
-    ThucPham::Xuat();
+    HangHoa::Xuat();
+    ThucPham::XuatRieng();
     HangNhapKhau::XuatRieng();
+    cout << "Gia ban: " << fixed << setprecision(2) << GiaBan() << " VND" << endl;
 }

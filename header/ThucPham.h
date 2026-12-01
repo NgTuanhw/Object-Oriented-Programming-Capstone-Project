@@ -10,6 +10,7 @@ class ThucPham : virtual public HangHoa {
         string loaiTP;
         int soNgayHan; // Số ngày hết hạn
         float tyLeLN; // tính theo %
+        void XuatRieng() const;
     public:
         // Hàm tạo
         ThucPham();

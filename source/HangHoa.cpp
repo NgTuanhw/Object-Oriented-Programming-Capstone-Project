@@ -1,4 +1,5 @@
 #include "HangHoa.h"
+#include <iomanip>
 // Hàm tạo
 HangHoa::HangHoa() :
     maHH(""), tenHH(""), nhaSX(""), namSX(0), soLuong(0), giaNhap(0.0) {}
@@ -30,7 +31,7 @@ void HangHoa::Nhap() {
 void HangHoa::Xuat() const {
     cout << maHH << " | " << tenHH << " | " << nhaSX << endl;
     cout << "Nam san xuat: " << namSX << " | So luong: " << soLuong << endl;
-    cout << "Gia nhap: " << giaNhap << endl;
+    cout << "Gia nhap: " << fixed << setprecision(2) << giaNhap << " VND" << endl;
 }
 // Các gàn lấy giá trị
 string HangHoa::getmaHH() const {

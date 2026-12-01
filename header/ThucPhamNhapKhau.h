@@ -19,4 +19,6 @@ class ThucPhamNhapKhau: public ThucPham, public HangNhapKhau{
         void Nhap();
         // Hàm xuất
         void Xuat() const;
+        // Hàm gán toán tử sao chép
+        ThucPhamNhapKhau& operator=(const ThucPhamNhapKhau&) = default;
 };

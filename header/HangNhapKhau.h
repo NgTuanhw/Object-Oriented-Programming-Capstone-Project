@@ -22,5 +22,7 @@ class HangNhapKhau : virtual public HangHoa{
     void Nhap();
     // Hàm xuất:
     void Xuat() const;
+    // Hàm gán toán tử sao chép
+    HangNhapKhau& operator=(const HangNhapKhau&) = default;
     
 };

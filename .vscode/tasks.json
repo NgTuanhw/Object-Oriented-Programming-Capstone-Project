@@ -10,12 +10,18 @@
                 "-fexec-charset=UTF-8",
                 "-static",
                 "-g",
-                "${file}",
+                "-I${workspaceFolder}\\header",
+                "${workspaceFolder}\\source\\main.cpp",
+                "${workspaceFolder}\\source\\HangHoa.cpp",
+                "${workspaceFolder}\\source\\ThucPham.cpp",
+                "${workspaceFolder}\\source\\HangNhapKhau.cpp",
+                "${workspaceFolder}\\source\\ThucPhamNhapKhau.cpp",
+                "${workspaceFolder}\\source\\SieuThi.cpp",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}\\source\\main.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"

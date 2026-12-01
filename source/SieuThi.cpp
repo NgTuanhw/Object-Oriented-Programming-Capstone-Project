@@ -1,4 +1,5 @@
 #include "SieuThi.h"
+#include <limits>
 
 //Hàm tạo
 SieuThi::SieuThi() : dsThucPham(nullptr), n(0) {}
@@ -51,7 +52,12 @@ void SieuThi::NhapDanhSach() {
     dsThucPham = nullptr;
     do {
         cout << "Nhap so luong thuc pham (n > 0): ";
-        cin >> n;
+        if (!(cin >> n)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            n = 0;
+            cout << "Gia tri khong hop le, vui long nhap so nguyen duong!\n";
+        }
     } while(n <= 0);
     dsThucPham = new ThucPham[n];
     ::NhapDanhSach(dsThucPham, n);

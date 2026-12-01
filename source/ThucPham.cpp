@@ -1,4 +1,5 @@
 #include "ThucPham.h"
+#include <iomanip>
 // Hàm tạo
 ThucPham::ThucPham() :
     HangHoa(), loaiTP(""), soNgayHan(0), tyLeLN(0.0) {}
@@ -29,10 +30,13 @@ void ThucPham::Nhap() {
     cin.ignore();
 }
 // Hàm xuất
+void ThucPham::XuatRieng() const {
+    cout << loaiTP << " | So ngay het han: " << soNgayHan << " | Ty le loi nhuan: " << fixed << setprecision(2) << tyLeLN << "%" << endl;
+}
 void ThucPham::Xuat() const {
     HangHoa::Xuat();
-    cout << loaiTP << " | So ngay het han: " << soNgayHan << " | Ty le loi nhuan: " << tyLeLN << endl;
-    cout << "Gia ban: " << GiaBan() << endl;
+    XuatRieng();
+    cout << "Gia ban: " << fixed << setprecision(2) << GiaBan() << " VND" << endl;
 }
 // Toán tử:
 bool ThucPham::operator==(const string& maHHCanTim) const {
