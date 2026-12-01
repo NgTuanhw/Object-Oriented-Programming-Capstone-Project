@@ -5,14 +5,14 @@
             "name": "Debug C++ tren Terminal",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}\\source\\main.exe",
+            "program": "${env:TEMP}\\oop_main.exe",
             "args": [],
             "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
+            "cwd": "${env:TEMP}",
             "environment": [],
             "externalConsole": true,
             "MIMode": "gdb",
-            "miDebuggerPath": "D:\\MSYS2\\ucrt64\\bin\\gdb.exe",
+            "miDebuggerPath": "C:\\mingw64\\bin\\gdb.exe",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",

@@ -4,21 +4,21 @@
         {
             "type": "cppbuild",
             "label": "C/C++: g++.exe build active file",
-            "command": "D:\\MSYS2\\ucrt64\\bin\\g++.exe",
+            "command": "C:\\mingw64\\bin\\g++.exe",
             "args": [
                 "-fdiagnostics-color=always",
                 "-fexec-charset=UTF-8",
                 "-static",
                 "-g",
-                "-I${workspaceFolder}\\header",
-                "${workspaceFolder}\\source\\main.cpp",
-                "${workspaceFolder}\\source\\HangHoa.cpp",
-                "${workspaceFolder}\\source\\ThucPham.cpp",
-                "${workspaceFolder}\\source\\HangNhapKhau.cpp",
-                "${workspaceFolder}\\source\\ThucPhamNhapKhau.cpp",
-                "${workspaceFolder}\\source\\SieuThi.cpp",
+                "-Iheader",
+                "source\\main.cpp",
+                "source\\HangHoa.cpp",
+                "source\\ThucPham.cpp",
+                "source\\HangNhapKhau.cpp",
+                "source\\ThucPhamNhapKhau.cpp",
+                "source\\SieuThi.cpp",
                 "-o",
-                "${workspaceFolder}\\source\\main.exe"
+                "${env:TEMP}\\oop_main.exe"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

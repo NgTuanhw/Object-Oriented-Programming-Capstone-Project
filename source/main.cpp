@@ -16,10 +16,10 @@ using namespace std;
 // ============================================================================
 // HÀM HỖ TRỢ NHẬP SỐ NGUYÊN AN TOÀN (Tránh lặp vô hạn khi nhập sai kiểu)
 // ============================================================================
-int NhapSoNguyen(const string& prompt) {
+int NhapSoNguyen(const string& n) {
     int giaTri;
     while (true) {
-        cout << prompt;
+        cout << n;
         if (cin >> giaTri) {
             return giaTri;
         }
