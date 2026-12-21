@@ -136,14 +136,14 @@ void menuDanhSach() {
 int main() {
     int chon;
     do {
-        cout << "\n1. Quan ly SieuThi\n";
+        cout << "1. Quan ly SieuThi\n";
         cout << "2. Quan ly DanhSach HangHoa\n";
         cout << "0. Thoat\n";
         cout << "Chon: ";
         cin >> chon;
 
-        if (chon == 1) menuSieuThi();
-        else if (chon == 2) menuDanhSach();
+        if (chon == 1) { menuSieuThi(); cout << "\n"; }
+        else if (chon == 2) { menuDanhSach(); cout << "\n"; }
     } while (chon != 0);
     return 0;
 }
