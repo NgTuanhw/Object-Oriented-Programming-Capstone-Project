@@ -52,7 +52,11 @@ void SieuThi::NhapDanhSach() {
     do {
         cout << "Nhap so luong thuc pham (n > 0): ";
         cin >> n;
-
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            n = 0;
+        }
         if (n <= 0) {
             cout << "Vui long nhap so nguyen duong!\n";
         }
