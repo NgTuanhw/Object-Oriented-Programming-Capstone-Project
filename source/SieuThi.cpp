@@ -52,8 +52,8 @@ void SieuThi::NhapDanhSach() {
     do {
         cout << "Nhap so luong thuc pham (n > 0): ";
         cin >> n;
-        if (cin.fail()) {
-            cin.clear();
+        if (cin.fail()) {//nếu nhập sai kiểu dữ liệu
+            cin.clear();//xóa cờ lỗi
             cin.ignore(10000, '\n');
             n = 0;
         }
@@ -63,7 +63,7 @@ void SieuThi::NhapDanhSach() {
     } while (n <= 0);
 
     dsThucPham = new ThucPham[n];
-    ::NhapDanhSach(dsThucPham, n);
+    ::NhapDanhSach(dsThucPham, n);//gọi hàm toàn cục để nhập danh sách thực phẩm
 }
 //Hàm xuất danh sách thực phẩm
 void SieuThi::XuatDanhSach() const {
